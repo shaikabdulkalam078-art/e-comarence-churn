@@ -1,15 +1,11 @@
 import { Gauge, LogOut } from 'lucide-react';
 import { Outlet, useNavigate } from 'react-router-dom';
 import AdminSidebar from '../../components/AdminSidebar.jsx';
-import { clearCurrentCustomer, getCurrentCustomer } from '../../utils/customerUtils.js';
 
 export default function AdminLayout() {
   const navigate = useNavigate();
-  const currentCustomer = getCurrentCustomer();
-
   const handleLogout = () => {
-    clearCurrentCustomer();
-    navigate('/market', { replace: true });
+    navigate('/', { replace: true });
   };
 
   return (
@@ -22,13 +18,13 @@ export default function AdminLayout() {
             <div className="admin-topbar-badge"><Gauge size={15} /></div>
             <div>
               <p className="admin-topbar-eyebrow">ChurnIQ</p>
-              <h1>Market Customer Intelligence</h1>
+              <h1>Market administration</h1>
             </div>
           </div>
 
           <div className="admin-topbar-actions">
-            <span className="admin-user-pill">{currentCustomer ? currentCustomer.name : 'Admin View'}</span>
-            <button type="button" className="admin-topbar-logout" onClick={handleLogout}>
+            <span className="admin-user-pill">Local development</span>
+            <button type="button" className="admin-topbar-logout" onClick={handleLogout} aria-label="Exit market administration">
               <LogOut size={15} />
               Logout
             </button>

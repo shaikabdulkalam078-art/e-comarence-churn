@@ -1,11 +1,16 @@
-import { BarChart3, LayoutDashboard, LogOut, Settings, ShieldAlert, Users } from 'lucide-react';
+import { ClipboardCheck, FileClock, FileText, Footprints, LayoutDashboard, LogOut, Percent, Settings, ShieldAlert, ShoppingBag, Users } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 
 const navItems = [
-  { to: '/admin', label: 'Dashboard', icon: LayoutDashboard },
+  { to: '/admin', label: 'Overview', icon: LayoutDashboard },
   { to: '/admin/customers', label: 'Customers', icon: Users },
-  { to: '/admin/analytics', label: 'Analytics', icon: BarChart3 },
-  { to: '/admin/at-risk', label: 'At-Risk Customers', icon: ShieldAlert },
+  { to: '/admin/visits', label: 'Visits', icon: Footprints },
+  { to: '/admin/purchases', label: 'Purchases', icon: ShoppingBag },
+  { to: '/admin/intelligence', label: 'Customer Intelligence', icon: ShieldAlert },
+  { to: '/admin/offers', label: 'Offers & Discounts', icon: Percent },
+  { to: '/admin/approvals', label: 'Message Approvals', icon: ClipboardCheck },
+  { to: '/admin/history', label: 'Message History', icon: FileClock },
+  { to: '/admin/reports', label: 'Reports', icon: FileText },
   { to: '/admin/settings', label: 'Settings', icon: Settings },
 ];
 
@@ -22,7 +27,7 @@ export default function AdminSidebar({ onLogout }) {
         </div>
       </div>
 
-      <div className="admin-sidebar-section">Admin</div>
+      <div className="admin-sidebar-section">MARKET ADMIN</div>
       <nav className="admin-nav" aria-label="Admin dashboard navigation">
         {navItems.map(({ to, label, icon: Icon }) => (
           <NavLink

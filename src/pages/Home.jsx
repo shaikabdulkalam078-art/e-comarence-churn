@@ -39,7 +39,7 @@ export default function Home() {
           <a href="#insights">Insights</a>
         </nav>
 
-        <Link to="/market" className="landing-cta">Enter Market</Link>
+        <Link to="/admin" className="landing-cta">Market admin</Link>
       </header>
 
       <section className="landing-hero" id="overview">
@@ -55,8 +55,8 @@ export default function Home() {
           </p>
 
           <div className="landing-actions">
-            <Link to="/market" className="primary-button">
-              Explore Market
+            <Link to="/admin" className="primary-button">
+              Open market admin
               <ArrowRight size={16} />
             </Link>
             <a href="#how-it-works" className="secondary-button">
@@ -68,39 +68,32 @@ export default function Home() {
         <div className="market-visual" aria-label="Market intelligence summary">
           <div className="market-visual-card market-visual-main">
             <div className="market-visual-head">
-              <span className="market-badge">LIVE MARKET</span>
-              <span className="market-pill">+12.4%</span>
+              <span className="market-badge">MARKET DATA</span>
+              <span className="market-pill">LOCAL</span>
             </div>
             <div className="market-visual-grid">
               <div className="market-stat-box">
-                <small>Customer health</small>
-                <strong>84%</strong>
+                <small>Starting state</small>
+                <strong>Empty</strong>
               </div>
               <div className="market-stat-box">
-                <small>Retention</small>
-                <strong>73%</strong>
+                <small>Data source</small>
+                <strong>Records</strong>
               </div>
             </div>
-            <div className="market-bars" aria-hidden="true">
-              <span style={{ height: '30%' }} />
-              <span style={{ height: '52%' }} />
-              <span style={{ height: '64%' }} />
-              <span style={{ height: '78%' }} />
-              <span style={{ height: '92%' }} />
-              <span style={{ height: '80%' }} />
-            </div>
+            <p className="market-empty-caption">Metrics appear only after administrators add real market records.</p>
           </div>
 
           <div className="market-visual-card market-mini-card market-mini-top">
-            <small>Top categories</small>
-            <strong>Groceries</strong>
-            <span>42% repeat buyers</span>
+            <small>Customer data</small>
+            <strong>Admin entered</strong>
+            <span>No demo customers are preloaded</span>
           </div>
 
           <div className="market-visual-card market-mini-card market-mini-bottom">
-            <small>At-risk segment</small>
-            <strong>1,240</strong>
-            <span>Customer engagement dip</span>
+            <small>Intelligence</small>
+            <strong>Rule-based</strong>
+            <span>Not a predictive model</span>
           </div>
         </div>
       </section>
@@ -136,13 +129,13 @@ export default function Home() {
           <div className="entry-card">
             <span className="entry-tag">NEW CUSTOMER</span>
             <h3>Create your ChurnIQ Customer ID and start your customer profile.</h3>
-            <Link to="/market" className="entry-button">New Customer</Link>
+            <Link to="/admin/customers" className="entry-button">Manage customers</Link>
           </div>
 
           <div className="entry-card">
             <span className="entry-tag">REGULAR CUSTOMER</span>
             <h3>Already have a Customer ID? Continue to your account.</h3>
-            <Link to="/market" className="entry-button secondary">Regular Customer</Link>
+            <Link to="/admin" className="entry-button secondary">Open overview</Link>
           </div>
         </div>
       </section>
