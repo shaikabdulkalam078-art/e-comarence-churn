@@ -2,18 +2,25 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Home from './pages/Home.jsx';
 import AdminLayout from './pages/admin/AdminLayout.jsx';
 import MarketAdminPage from './pages/admin/MarketAdminPage.jsx';
+import MarketDashboardPage from './pages/admin/MarketDashboardPage.jsx';
+import CustomerRegistrationPage from './pages/admin/CustomerRegistrationPage.jsx';
+import CustomerLookupPage from './pages/admin/CustomerLookupPage.jsx';
+import OverviewPage from './pages/OverviewPage.jsx';
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/overview" element={<OverviewPage />} />
         <Route path="/market/*" element={<Navigate to="/admin" replace />} />
 
         <Route path="/login" element={<Navigate to="/market" replace />} />
 
         <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<MarketAdminPage section="overview" />} />
+          <Route index element={<MarketDashboardPage />} />
+          <Route path="customers/new" element={<CustomerRegistrationPage />} />
+          <Route path="customers/search" element={<CustomerLookupPage />} />
           <Route path="customers" element={<MarketAdminPage section="customers" />} />
           <Route path="customers/:customerId" element={<MarketAdminPage section="customers" />} />
           <Route path="visits" element={<MarketAdminPage section="visits" />} />
