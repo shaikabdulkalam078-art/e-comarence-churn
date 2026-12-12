@@ -1,5 +1,5 @@
 import { ClipboardCheck, FileClock, FileText, Footprints, Info, LayoutDashboard, LogOut, Percent, Search, Settings, ShieldAlert, ShoppingBag, UserPlus, X } from 'lucide-react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 
 const navItems = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard },
@@ -16,7 +16,9 @@ const navItems = [
   { to: '/admin/settings', label: 'Settings', icon: Settings },
 ];
 
-export default function AdminSidebar({ onLogout, onNavigate, onClose, isOpen, isSigningOut }) {
+export default function AdminSidebar({ onLogout, onNavigate, onClose, isOpen, isSigningOut, isAuthenticated }) {
+  const navigate = useNavigate();
+
   return (
     <aside className={`admin-sidebar${isOpen ? ' is-open' : ''}`}>
       <div className="admin-sidebar-heading">
@@ -53,9 +55,9 @@ export default function AdminSidebar({ onLogout, onNavigate, onClose, isOpen, is
           <span className="admin-footer-badge">ChurnIQ</span>
           <small>Market operations</small>
         </div>
-        <button type="button" className="admin-logout-button" onClick={onLogout} disabled={isSigningOut}>
+        <button type="button" className="admin-logout-button" onClick={isAuthenticated ? onLogout : () => navigate('/')} disabled={isSigningOut}>
           <LogOut size={15} />
-          {isSigningOut ? 'Signing out…' : 'Sign out'}
+          {isSigningOut ? 'Signing out…' : isAuthenticated ? 'Sign out' : 'Exit demo'}
         </button>
       </div>
     </aside>

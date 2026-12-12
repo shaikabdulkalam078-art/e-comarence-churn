@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Activity, BadgePercent, CalendarDays, CircleDollarSign, RefreshCw, ShoppingBasket, UsersRound } from 'lucide-react';
 import { Link, useOutletContext } from 'react-router-dom';
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { demoCustomers } from '../../data/marketDemoData.js';
+import { demoCustomers, getLocalDemoCustomers } from '../../data/marketDemoData.js';
 import { getRetailDashboardMetrics } from '../../lib/retailMarket.js';
 
 const emptyMetrics = {
@@ -13,8 +13,9 @@ const emptyMetrics = {
 const formatCurrency = (amount) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(Number(amount) || 0);
 
 function getDemoMetrics() {
-  const purchases = demoCustomers.flatMap((customer) => customer.purchases.map((purchase) => ({ ...purchase, customer })));
-  const visits = demoCustomers.flatMap((customer) => customer.visits.map((visitedAt) => ({ visitedAt, customer })));
+  const customers = [...demoCustomers, ...getLocalDemoCustomers()];
+  const purchases = customers.flatMap((customer) => customer.purchases.map((purchase) => ({ ...purchase, customer })));
+  const visits = customers.flatMap((customer) => customer.visits.map((visitedAt) => ({ visitedAt, customer })));
   const dates = Array.from({ length: 30 }, (_, index) => {
     const date = new Date();
     date.setDate(date.getDate() - 29 + index);
@@ -24,7 +25,7 @@ function getDemoMetrics() {
   const visitsTrend = dates.map((date) => ({ date, label: salesTrend.find((item) => item.date === date).label, visits: visits.filter((visit) => visit.visitedAt.slice(0, 10) === date).length }));
   const products = new Map();
   for (const purchase of purchases) for (const item of purchase.items) products.set(item.product_name, (products.get(item.product_name) || 0) + item.quantity);
-  const customerByCode = new Map(demoCustomers.map((customer) => [customer.customer_code, customer]));
+  const customerByCode = new Map(customers.map((customer) => [customer.customer_code, customer]));
   const recentActivity = [
     ...purchases.map((purchase) => ({ id: purchase.id, customer: purchase.customer, occurredAt: purchase.purchased_at, kind: 'purchase', amount: purchase.final_amount })),
     ...visits.map((visit, index) => ({ id: `demo-visit-${index}`, customer: visit.customer, occurredAt: visit.visitedAt, kind: 'visit' })),
@@ -32,19 +33,19 @@ function getDemoMetrics() {
   const today = new Date().toISOString().slice(0, 10);
   return {
     ...emptyMetrics,
-    totalCustomers: demoCustomers.length,
+    totalCustomers: customers.length,
     todayVisits: visits.filter((visit) => visit.visitedAt.slice(0, 10) === today).length,
     todaySales: purchases.filter((purchase) => purchase.purchased_at.slice(0, 10) === today).reduce((sum, purchase) => sum + purchase.final_amount, 0),
     totalSales: purchases.reduce((sum, purchase) => sum + purchase.final_amount, 0),
-    repeatCustomers: demoCustomers.filter((customer) => customer.visits.length > 1).length,
-    inactiveCustomers: demoCustomers.filter((customer) => (Date.now() - new Date(customer.purchases[0]?.purchased_at || customer.registered_at).getTime()) / 86400000 > 30).length,
+    repeatCustomers: customers.filter((customer) => customer.visits.length > 1).length,
+    inactiveCustomers: customers.filter((customer) => (Date.now() - new Date(customer.purchases[0]?.purchased_at || customer.registered_at).getTime()) / 86400000 > 30).length,
     pendingOffers: 1,
     approvedOffers: 1,
     salesTrend,
     visitsTrend,
     topProducts: [...products].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([name, quantity]) => ({ name, quantity })),
-    recentCustomers: [...demoCustomers].sort((a, b) => b.registered_at.localeCompare(a.registered_at)).slice(0, 5),
-    inactiveCustomerList: demoCustomers.filter((customer) => (Date.now() - new Date(customer.purchases[0]?.purchased_at || customer.registered_at).getTime()) / 86400000 > 30),
+    recentCustomers: [...customers].sort((a, b) => b.registered_at.localeCompare(a.registered_at)).slice(0, 5),
+    inactiveCustomerList: customers.filter((customer) => (Date.now() - new Date(customer.purchases[0]?.purchased_at || customer.registered_at).getTime()) / 86400000 > 30),
     pendingOfferList: [{ id: 'demo-offer-1', customer: customerByCode.get('DEMO-1003'), status: 'pending_approval' }],
     recentActivity,
   };

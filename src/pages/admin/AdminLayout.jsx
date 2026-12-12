@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { AlertTriangle, Gauge, LogOut, Menu, X } from 'lucide-react';
-import { Outlet, useLocation } from 'react-router-dom';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import AdminSidebar from '../../components/AdminSidebar.jsx';
 import { supabase } from '../../lib/supabase.js';
 import { getRetailMarketForUser } from '../../lib/retailMarket.js';
 
 export default function AdminLayout() {
   const location = useLocation();
+  const navigate = useNavigate();
   const [user, setUser] = useState(null);
   const [market, setMarket] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
@@ -95,25 +96,39 @@ export default function AdminLayout() {
     }
 
     setIsSigningIn(true);
-    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-    setIsSigningIn(false);
-
-    if (error) {
-      setAuthActionError(`Sign-in failed: ${error.message}`);
-      return;
+    try {
+      const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+      if (error) {
+        setAuthActionError(`Sign-in failed: ${error.message}`);
+        return;
+      }
+      setPassword('');
+    } catch (error) {
+      setAuthActionError(`Sign-in failed: ${error.message || 'Check your connection and try again.'}`);
+    } finally {
+      setIsSigningIn(false);
     }
-
-    setPassword('');
   };
 
   const handleSignOut = async () => {
-    if (!supabase) return;
+    if (!supabase || !user) {
+      navigate('/');
+      return;
+    }
     setAuthActionError('');
     setIsSigningOut(true);
-    const { error } = await supabase.auth.signOut();
-    setIsSigningOut(false);
-
-    if (error) setAuthActionError(`Sign-out failed: ${error.message}`);
+    try {
+      const { error } = await supabase.auth.signOut();
+      if (error) {
+        setAuthActionError(`Sign-out failed: ${error.message}`);
+        return;
+      }
+      navigate('/');
+    } catch (error) {
+      setAuthActionError(`Sign-out failed: ${error.message || 'Check your connection and try again.'}`);
+    } finally {
+      setIsSigningOut(false);
+    }
   };
 
   return (
@@ -125,6 +140,7 @@ export default function AdminLayout() {
         onClose={() => setIsMenuOpen(false)}
         isOpen={isMenuOpen}
         isSigningOut={isSigningOut}
+        isAuthenticated={Boolean(user)}
       />
 
       <div className="admin-main">

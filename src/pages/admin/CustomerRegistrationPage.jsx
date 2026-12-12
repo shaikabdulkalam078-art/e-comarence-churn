@@ -4,6 +4,7 @@ import { jsPDF } from 'jspdf';
 import { Link, useOutletContext } from 'react-router-dom';
 import { createRetailCustomer } from '../../lib/retailMarket.js';
 import { registerDemoCustomer } from '../../data/marketDemoData.js';
+import { addDemoCustomerToMarketData } from '../../data/marketAdminData.js';
 
 const money = (value) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(Number(value) || 0);
 const dateTime = (value) => value
@@ -105,6 +106,13 @@ export default function CustomerRegistrationPage() {
       const savedCustomer = demoMode
         ? registerDemoCustomer({ fullName: validation.normalizedName, mobile: validation.normalizedPhone })
         : await createRetailCustomer(marketId, validation);
+      if (demoMode) {
+        try {
+          addDemoCustomerToMarketData(savedCustomer);
+        } catch (syncError) {
+          setError(`Customer ${savedCustomer.customer_code} was created, but could not be added to the demo workspace: ${syncError.message}`);
+        }
+      }
       setCustomer(savedCustomer);
       setName('');
       setPhone('');

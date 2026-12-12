@@ -41,11 +41,11 @@ export default function Home() {
             <span className="cq-solution-action">Explore Supermarket <ArrowRight size={16} /></span>
             <span className="cq-card-glow" />
           </Link>
-          <Link to="/company" className="cq-solution-card cq-solution-soon">
-            <div className="cq-solution-top"><span className="cq-solution-icon company"><Building2 size={21} /></span><span className="cq-availability upcoming">COMING NEXT</span></div>
-            <span className="cq-solution-kicker">EMPLOYEE ATTRITION PREDICTION</span>
+          <Link to="/company" className="cq-solution-card cq-solution-live">
+            <div className="cq-solution-top"><span className="cq-solution-icon company"><Building2 size={21} /></span><span className="cq-availability available"><i /> AVAILABLE NOW</span></div>
+            <span className="cq-solution-kicker">CUSTOMER CHURN PREDICTION</span>
             <h3>Company</h3>
-            <p>Analyse workforce data, identify employee attrition risks, and improve employee retention.</p>
+            <p>Manage customers across industries, predict churn, personalize retention actions, and grow recurring revenue.</p>
             <span className="cq-solution-action">Explore Company <ArrowRight size={16} /></span>
             <span className="cq-card-glow" />
           </Link>

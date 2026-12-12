@@ -1,0 +1,185 @@
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --company-ink: #071014;
+  --company-panel: #0e191d;
+  --company-panel-soft: #122126;
+  --company-green: #70cba5;
+  --company-gold: #d7b76e;
+  --company-text: #eef4f1;
+  --company-muted: #8f9d99;
+}
+
+body {
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+}
+
+.company-app {
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  background:
+    radial-gradient(circle at 82% 0%, rgba(112, 203, 165, 0.09), transparent 28%),
+    var(--company-ink);
+}
+
+.company-heading {
+  font-family: Manrope, 'DM Sans', sans-serif;
+  letter-spacing: -0.035em;
+}
+
+.company-panel {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.018)),
+    var(--company-panel);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.16);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.company-panel:hover {
+  border-color: rgba(112, 203, 165, 0.16);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.22);
+}
+
+.company-kpi {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015)),
+    var(--company-panel);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.company-kpi::after {
+  position: absolute;
+  right: -38px;
+  bottom: -55px;
+  width: 110px;
+  height: 110px;
+  border-radius: 9999px;
+  background: rgba(112, 203, 165, 0.065);
+  content: '';
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.company-kpi:hover {
+  transform: translateY(-3px);
+  border-color: rgba(112, 203, 165, 0.22);
+}
+
+.company-nav-link {
+  position: relative;
+  overflow: hidden;
+  transition: color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.company-nav-link:hover {
+  transform: translateX(2px);
+}
+
+.company-nav-link.active::before {
+  position: absolute;
+  left: 0;
+  width: 3px;
+  height: 19px;
+  border-radius: 9999px;
+  background: var(--company-green);
+  content: '';
+  box-shadow: 0 0 16px rgba(112, 203, 165, 0.55);
+}
+
+.company-button {
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+.company-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(112, 203, 165, 0.16);
+  filter: brightness(1.04);
+}
+
+.company-fade {
+  animation: company-fade-in 420ms ease-out both;
+}
+
+.company-pulse {
+  animation: company-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes company-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes company-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(112, 203, 165, 0.25); }
+  50% { opacity: .72; box-shadow: 0 0 0 5px rgba(112, 203, 165, 0); }
+}
+
+.company-scrollbar {
+  scrollbar-color: #49615b transparent;
+  scrollbar-width: thin;
+}
+
+.company-sidebar {
+  transform: translateX(-100%);
+  transition: transform 220ms ease;
+}
+
+.company-sidebar.is-open {
+  transform: translateX(0);
+}
+
+.company-modal-shell {
+  overflow-y: auto;
+}
+
+.company-modal-panel {
+  max-height: calc(100vh - 2rem);
+  display: flex;
+  flex-direction: column;
+}
+
+.company-modal-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.company-grid-bg {
+  background-image:
+    linear-gradient(rgba(112, 203, 165, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(112, 203, 165, 0.035) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .company-fade,
+  .company-pulse,
+  .company-kpi,
+  .company-panel,
+  .company-nav-link,
+  .company-button {
+    animation: none;
+    transition: none;
+  }
+
+}
+
+@media (min-width: 1024px) {
+  .company-sidebar {
+    transform: translateX(0);
+  }
+}
+
+.company-scrollbar {
+  scrollbar-color: #49615b transparent;
+  scrollbar-width: thin;
+}
+
+.company-grid-bg {
+  background-image:
+    linear-gradient(rgba(112, 203, 165, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(112, 203, 165, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}

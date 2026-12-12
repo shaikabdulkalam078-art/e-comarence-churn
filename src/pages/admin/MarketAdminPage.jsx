@@ -29,7 +29,7 @@ const sectionTitles = {
   intelligence: ['Customer Intelligence', 'Rule-based customer status from recorded activity.'],
   offers: ['Offers & Discounts', 'Create offers and prepare messages from real customer records.'],
   approvals: ['Message Approvals', 'Review, edit, approve or reject each prepared message.'],
-  history: ['Message History', 'Review the message audit trail. No messages are sent from this app.'],
+  history: ['Message History', 'Review sample message drafts and their approval history.'],
   reports: ['Reports', 'Export records currently stored in this browser.'],
   settings: ['Settings', 'Configure inactivity rules and local development data.'],
 };
@@ -510,11 +510,11 @@ export default function MarketAdminPage({ section = 'overview' }) {
   return (
     <div className="admin-page market-admin-page">
       <div className="admin-page-header market-admin-page-header">
-        <div><p className="admin-kicker">ChurnIQ Market · Development workspace</p><h2>{title[0]}</h2><p className="admin-subtitle">{title[1]}</p></div>
-        <span className="market-local-badge"><span /> Local records only</span>
+        <div><p className="admin-kicker">ChurnIQ Market · Sample market workspace</p><h2>{title[0]}</h2><p className="admin-subtitle">{title[1]}</p></div>
+        <span className="market-local-badge"><span /> Demo · stored in this browser</span>
       </div>
       {notice && <div className={`market-admin-notice${noticeIsError ? ' is-error' : ''}`} role={noticeIsError ? 'alert' : 'status'}>{notice}<button type="button" aria-label="Dismiss notice" onClick={() => setNotice('')}>×</button></div>}
-      <div className="market-admin-limitation"><ShieldCheck size={16} /><span>Development data stays in this browser. No secure server, predictive model, or messaging provider is connected. Approved messages are <strong>not sent</strong>.</span></div>
+      <div className="market-admin-limitation"><ShieldCheck size={16} /><span><strong>Demo workspace:</strong> 500 fictional shoppers and sample activity are ready to explore. Insights use clear visit-history rules; approval actions save drafts only and do not send messages.</span></div>
 
       {section === 'overview' && <>
         <div className="admin-summary-grid market-admin-kpis">
@@ -524,9 +524,8 @@ export default function MarketAdminPage({ section = 'overview' }) {
             ['No visit recorded', customers.filter((customer) => customerStatus(customer, data) === 'No visits recorded').length],
             ['Needs follow-up', customers.filter((customer) => ['Needs attention', 'Inactive', 'Long inactive'].includes(customerStatus(customer, data))).length],
             ['Pending approvals', data.messages.filter((message) => message.status === 'Pending review').length],
-            ['Approved · not sent', data.messages.filter((message) => message.status === 'Approved').length],
-            ['Messages sent', data.messages.filter((message) => message.status === 'Sent').length],
-            ['Failed messages', data.messages.filter((message) => message.status === 'Failed').length],
+            ['Approved drafts', data.messages.filter((message) => message.status === 'Approved').length],
+            ['Active offers', data.offers.filter((offer) => offer.active).length],
             ['Recorded revenue', formatCurrency(data.purchases.filter((purchase) => purchase.status !== 'cancelled').reduce((sum, purchase) => sum + Number(purchase.total || 0), 0))],
           ].map(([label, value]) => <div key={label} className="admin-summary-card"><div className="admin-summary-head"><span>{label}</span></div><strong>{value}</strong><small>From saved records</small></div>)}
         </div>
@@ -633,7 +632,7 @@ export default function MarketAdminPage({ section = 'overview' }) {
 
       {(section === 'approvals' || section === 'history') && <Panel
         title={section === 'approvals' ? 'Messages awaiting review' : 'Prepared message audit'}
-        description="Approval records intent only. No message delivery or sent status is available."
+        description="Review sample drafts and approval history. Demo messages are not delivered."
       >
         <div className="market-admin-list">
           {(section === 'approvals'
@@ -655,7 +654,7 @@ export default function MarketAdminPage({ section = 'overview' }) {
                   <div className="market-message-meta">
                     <strong>{customer?.name || 'Customer removed'} · {customer?.customerCode || ''}</strong>
                     <span>{message.channel.toUpperCase()} · {maskContact(message)} · {offer?.title || 'Offer removed'}</span>
-                    <span className="market-status-pill">{message.status} · not sent</span>
+                    <span className="market-status-pill">{message.status} · demo only</span>
                   </div>
                   <p className="market-admin-muted">
                     Last visit: {visit || 'No visit recorded'} · Days since visit: {daysSinceVisit ?? '—'} ·
@@ -675,7 +674,7 @@ export default function MarketAdminPage({ section = 'overview' }) {
                   {section === 'approvals' && !messageEdit && <div className="market-admin-actions">
                     <button className="admin-secondary-button" type="button" onClick={() => setMessageEdit({ id: message.id, content: message.content, contact: message.contact })}>Edit draft</button>
                     <button className="admin-secondary-button" type="button" onClick={() => reviewMessage(message.id, 'Rejected')}>Reject</button>
-                    <button className="admin-primary-button" type="button" onClick={() => reviewMessage(message.id, 'Approved')}>Approve · not sent</button>
+                    <button className="admin-primary-button" type="button" onClick={() => reviewMessage(message.id, 'Approved')}>Approve sample draft</button>
                   </div>}
                   {section === 'history' && message.status === 'Approved' && messageEdit?.id !== message.id && <div className="market-admin-actions">
                     <button className="admin-secondary-button" type="button" onClick={() => setMessageEdit({ id: message.id, content: message.content, contact: message.contact })}>Edit · re-review required</button>
@@ -752,9 +751,9 @@ export default function MarketAdminPage({ section = 'overview' }) {
             <button className="admin-primary-button" type="submit"><Save size={15} />Save settings</button>
           </form>
         </Panel>
-        <Panel title="Local data and privacy">
-          <p>Records are stored in this browser’s local storage and are not encrypted, backed up, or shared across devices. Avoid real sensitive customer data in this development version.</p>
-          <p>Approved messages are saved for review only. No SMS, WhatsApp, or email is sent from this app.</p>
+        <Panel title="Demo data and privacy">
+          <p>The 500 built-in shoppers and their purchase histories are fictional sample data. Records you add in this demo are stored in this browser only and are not shared across devices.</p>
+          <p>This app does not send SMS, WhatsApp, or email. Demo approvals are saved as review records only. Live customer data requires the retail Supabase schema and an authorized staff account.</p>
           <button className="admin-danger-button" type="button" onClick={() => {
             if (window.confirm('Delete all ChurnIQ market administrator records in this browser? This cannot be undone.')) {
               if (update(() => createEmptyMarketData())) setNotice('Local market records cleared.');
